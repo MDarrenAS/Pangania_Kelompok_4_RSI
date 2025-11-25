@@ -1,0 +1,286 @@
+================================================================================
+                    PANGANIA - E-COMMERCE PLATFORM
+                        SETUP INSTRUCTIONS
+================================================================================
+
+PROJECT INFORMATION
+-------------------
+- Framework: Laravel 12.36.0
+- PHP Version: 8.2+
+- Database: MySQL
+- Frontend: Livewire 3.6.4, Tailwind CSS, Flux UI
+
+================================================================================
+                        DATABASE SETUP
+================================================================================
+
+STEP 1: CONFIGURE DATABASE
+--------------------------
+1. Create a new MySQL database named 'pangania' or your preferred name
+
+2. Update your .env file with database credentials:
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=pangania
+   DB_USERNAME=your_username
+   DB_PASSWORD=your_password
+
+
+STEP 2: INSTALL DEPENDENCIES
+----------------------------
+Run the following commands in terminal:
+
+1. Install PHP dependencies:
+   composer install
+
+2. Install Node dependencies:
+   npm install
+
+3. Build frontend assets:
+   npm run build
+   (or 'npm run dev' for development)
+
+
+STEP 3: RUN MIGRATIONS AND SEEDERS
+----------------------------------
+1. Generate application key:
+   php artisan key:generate
+
+2. Create storage link:
+   php artisan storage:link
+
+3. Run migrations to create database tables:
+   php artisan migrate
+
+4. Seed the database with sample data:
+   php artisan db:seed
+
+   This will create:
+   - Admin accounts
+   - Seller accounts (8 sellers from different cities)
+   - Buyer accounts
+   - Product categories
+   - Sample products
+   - Sample reviews
+   - Sample cart items
+   - Vouchers
+
+
+STEP 4: START THE APPLICATION
+-----------------------------
+1. Start Laravel development server:
+   php artisan serve
+
+2. Access the application at:
+   http://localhost:8000
+
+   Or if using Laravel Herd:
+   http://panganiaVer1.test
+
+================================================================================
+                        LOGIN CREDENTIALS
+================================================================================
+
+ADMIN ACCOUNT
+-------------
+Email:    admin@example.com
+Password: password
+Role:     Administrator
+Access:   Full system access, manage users, orders, products
+
+
+SELLER ACCOUNTS (All Active & Approved)
+----------------------------------------
+Password for ALL sellers: password
+
+1. Surabaya Seller
+   Email: seller.surabaya@pangania.com
+   Business: Sayur Segar Surabaya
+
+2. Medan Seller
+   Email: seller.medan@pangania.com
+   Business: Buah Tropis Medan
+
+3. Semarang Seller
+   Email: seller.semarang@pangania.com
+   Business: Rempah Nusantara Semarang
+
+4. Yogyakarta Seller
+   Email: seller.jogja@pangania.com
+   Business: Organik Jogja
+
+5. Malang Seller
+   Email: seller.malang@pangania.com
+   Business: Kebun Sayur Malang
+
+6. Bali Seller
+   Email: seller.bali@pangania.com
+   Business: Bali Fresh Produce
+
+7. Makassar Seller
+   Email: seller.makassar@pangania.com
+   Business: Hasil Bumi Makassar
+
+8. Palembang Seller
+   Email: seller.palembang@pangania.com
+   Business: Agro Palembang
+
+
+BUYER ACCOUNT
+-------------
+Email:    buyer@example.com
+Password: password
+Role:     Buyer/Customer
+Access:   Browse products, add to cart, checkout, view orders
+
+
+DEFAULT TEST ACCOUNT
+-------------------
+Email:    seller@example.com
+Password: password
+Role:     Seller (basic test account)
+
+================================================================================
+                        FEATURES OVERVIEW
+================================================================================
+
+BUYER FEATURES
+--------------
+✓ Browse products by category
+✓ Search and filter products
+✓ View product details and reviews
+✓ Add products to cart
+✓ Checkout with multiple delivery options
+✓ Apply voucher codes
+✓ Track order status
+✓ View order history
+✓ Add product reviews
+✓ Receive order notifications
+✓ Halal certification display
+
+SELLER FEATURES
+---------------
+✓ Manage product listings
+✓ Upload product images
+✓ Set halal certification
+✓ Soft delete products (preserves order history)
+✓ View orders containing their products
+✓ Manage inventory/stock
+✓ View sales dashboard
+✓ Approve/reject based on admin verification
+
+ADMIN FEATURES
+--------------
+✓ Manage all users (buyers, sellers)
+✓ Approve/reject seller registrations
+✓ Manage all orders
+✓ Update order status
+✓ View system-wide statistics
+✓ Manage products
+✓ Delete customers
+✓ Track order activities
+
+ORDER NOTIFICATIONS
+-------------------
+Automatic notifications for:
+1. Order placed (confirmed)
+2. Order on the way (shipping)
+3. Order delivered (completed)
+
+DELIVERY OPTIONS
+----------------
+Based on location matching:
+- Same city: Instant delivery + time slots
+- Same province: Time slots only
+- Different province: Date selection only
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+COMMON ISSUES
+-------------
+
+1. "Class not found" errors
+   Solution: Run 'composer dump-autoload'
+
+2. Storage permission errors
+   Solution: chmod -R 775 storage bootstrap/cache (Linux/Mac)
+   Or set appropriate permissions on Windows
+
+3. Images not displaying
+   Solution: Run 'php artisan storage:link'
+
+4. Database connection errors
+   Solution: Check .env file database credentials
+
+5. Livewire not working
+   Solution: Clear cache with 'php artisan cache:clear'
+              and 'php artisan config:clear'
+
+6. Soft delete issues
+   Solution: Make sure migration for soft deletes ran:
+             database/migrations/*_add_soft_deletes_to_produk_table.php
+
+================================================================================
+                        DEVELOPMENT NOTES
+================================================================================
+
+KEY IMPLEMENTATIONS
+-------------------
+1. Soft Delete System
+   - Products are soft-deleted to preserve order history
+   - Automatically cleaned from cart when deleted
+   - Null-safe rendering in all views
+
+2. Multi-Vendor System
+   - Each order is split by seller
+   - Separate orders created for each delivery date
+   - Proportional discount and shipping calculation
+
+3. Location-Based Delivery
+   - Seller and buyer location matching
+   - Dynamic delivery options based on distance
+   - Province and city-level filtering
+
+4. Halal Certification
+   - Optional halal certificate upload
+   - Display badges on product cards
+   - Seller-specific halal status
+
+5. Order Activity Tracking
+   - Automatic notification creation
+   - Activity timeline in admin panel
+   - Real-time status updates
+
+DATABASE STRUCTURE
+------------------
+- Users table with role-based access (admin, seller, buyer)
+- Soft deletes on products table
+- Order activities for notifications
+- Foreign key constraints with CASCADE/RESTRICT
+- Separate tables for seller (penjual) and buyer (pembeli) profiles
+
+IMPORTANT FILES
+---------------
+- .env.example - Environment configuration template
+- database/seeders/DatabaseSeeder.php - Main seeder file
+- app/Livewire/ - Livewire components for reactive UI
+- routes/web.php - Application routes
+- app/Models/ - Eloquent models
+
+================================================================================
+                    SUPPORT & DOCUMENTATION
+================================================================================
+
+For issues or questions:
+1. Check Laravel documentation: https://laravel.com/docs
+2. Check Livewire documentation: https://livewire.laravel.com
+3. Review migration files in database/migrations/
+4. Check model relationships in app/Models/
+
+Version: 1.0
+Last Updated: November 10, 2025
+
+================================================================================
