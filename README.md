@@ -12,6 +12,15 @@
 
 Pangania dibangun dengan teknologi modern menggunakan **Laravel 12** dan **Livewire 3**, memberikan pengalaman pengguna yang responsif dan interaktif tanpa kompleksitas framework JavaScript yang berlebihan.
 
+## 👥 Tim Pengembang (Kelompok 4 - RSI Praktikum)
+
+| Nama | NIM | Kode |
+|------|-----|------|
+| **Muhammad Darren Achilles Setiawan** | 245150401111049 | DAS |
+| **Muhammad Akbar Ramadhani** | 245150401111050 | MAR |
+| **Zahwan Ardy Septian Ridwan** | 245150407111087 | ZAR |
+| **Sebastian Noel Putra Widjaja** | 245150400111066 | SNPW |
+
 ---
 
 ## ✨ Fitur Utama
@@ -844,13 +853,6 @@ php artisan test tests/Feature/ProductTest.php
 # Jalankan dengan coverage
 php artisan test --coverage
 ```
-
-### **Cakupan Tes:**
-- ✅ Feature Tests: Pengujian end-to-end
-- ✅ Unit Tests: Pengujian komponen individu
-- ✅ Browser Tests: Pengujian UI otomatis (Laravel Dusk)
-- ✅ API Tests: Pengujian endpoint RESTful
-
 ---
 
 ## 📈 Optimasi Performa
@@ -908,24 +910,6 @@ Proyek ini dilisensikan di bawah **MIT License** - lihat file [LICENSE](LICENSE)
 
 ---
 
-## 👥 Penulis & Kontributor
-
-**Pengembang Utama:**
-- **Darren** - *Pekerjaan awal & pengembangan*
-
-**Kontributor:**
-- Daftar kontributor akan ditampilkan di sini
-
----
-
-## 📞 Kontak & Dukungan
-
-- **Email**: support@pangania.com
-- **Website**: https://pangania.com
-- **Dokumentasi**: https://docs.pangania.com
-- **Pelacak Masalah**: https://github.com/username-anda/pangania/issues
-
----
 
 ## 🙏 Ucapan Terima Kasih
 
@@ -938,71 +922,6 @@ Terima kasih kepada:
 
 ---
 
-## 📊 Statistik Proyek
-
-![GitHub stars](https://img.shields.io/github/stars/username-anda/pangania?style=social)
-![GitHub forks](https://img.shields.io/github/forks/username-anda/pangania?style=social)
-![GitHub issues](https://img.shields.io/github/issues/username-anda/pangania)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/username-anda/pangania)
-
----
-
-## 🗺️ Peta Jalan (Roadmap)
-
-### **Fase 1 - Q1 2025** ✅
-- [x] Autentikasi & otorisasi dasar
-- [x] Katalog produk & pencarian
-- [x] Keranjang belanja & checkout
-- [x] Manajemen pesanan
-- [x] Integrasi pembayaran
-- [x] Sistem ulasan
-
-### **Fase 2 - Q2 2025** 🔄
-- [ ] Chat real-time antara pembeli & penjual
-- [ ] Dashboard analitik lanjutan
-- [ ] Aplikasi mobile (React Native)
-- [ ] Notifikasi push
-- [ ] Notifikasi email
-- [ ] Verifikasi SMS
-
-### **Fase 3 - Q3 2025** 📋
-- [ ] Rekomendasi produk berbasis AI
-- [ ] Manajemen inventori otomatis
-- [ ] Dukungan multi-mata uang
-- [ ] Dukungan multi-bahasa
-- [ ] Paket berlangganan penjual
-- [ ] Program loyalitas
-
-### **Fase 4 - Q4 2025** 📋
-- [ ] Integrasi dengan penyedia logistik
-- [ ] Catatan transaksi berbasis Blockchain
-- [ ] Integrasi IoT untuk pertanian cerdas
-- [ ] Saran produk berbasis cuaca
-- [ ] Deteksi penyakit tanaman (AI/ML)
-
----
-
-## 💡 FAQ (Pertanyaan Umum)
-
-### **Q: Apakah Pangania gratis untuk digunakan?**
-A: Ya, platform Pangania gratis untuk pembeli. Penjual dikenakan komisi kecil untuk setiap transaksi.
-
-### **Q: Bagaimana cara menjadi penjual di Pangania?**
-A: Daftar sebagai penjual melalui halaman registrasi, lengkapi profil toko, dan tunggu persetujuan dari admin.
-
-### **Q: Apakah ada minimum order?**
-A: Minimum order tergantung pada kebijakan masing-masing penjual.
-
-### **Q: Bagaimana cara melacak pesanan saya?**
-A: Login ke akun Anda, buka "Pesanan Saya", dan klik pada pesanan yang ingin dilacak. Timeline pelacakan akan ditampilkan.
-
-### **Q: Metode pembayaran apa saja yang diterima?**
-A: Saat ini kami menerima Transfer Bank dan E-Wallet (GoPay, OVO, Dana).
-
-### **Q: Bagaimana jika produk yang diterima rusak?**
-A: Hubungi penjual melalui sistem chat atau hubungi dukungan kami untuk proses pengembalian/refund.
-
----
 
 <div align="center">
 
