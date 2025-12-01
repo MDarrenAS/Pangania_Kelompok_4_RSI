@@ -12,7 +12,7 @@
 
 Pangania dibangun dengan teknologi modern menggunakan **Laravel 12** dan **Livewire 3**, memberikan pengalaman pengguna yang responsif dan interaktif tanpa kompleksitas framework JavaScript yang berlebihan.
 
-## 👥 Tim Pengembang (Kelompok 4 - RSI Praktikum)
+## 👥 Tim Pengembang (Kelompok 4)
 
 | Nama | NIM | Kode |
 |------|-----|------|
@@ -853,6 +853,13 @@ php artisan test tests/Feature/ProductTest.php
 # Jalankan dengan coverage
 php artisan test --coverage
 ```
+
+### **Cakupan Tes:**
+- ✅ Feature Tests: Pengujian end-to-end
+- ✅ Unit Tests: Pengujian komponen individu
+- ✅ Browser Tests: Pengujian UI otomatis (Laravel Dusk)
+- ✅ API Tests: Pengujian endpoint RESTful
+
 ---
 
 ## 📈 Optimasi Performa
@@ -910,6 +917,24 @@ Proyek ini dilisensikan di bawah **MIT License** - lihat file [LICENSE](LICENSE)
 
 ---
 
+## 👥 Penulis & Kontributor
+
+**Pengembang Utama:**
+- **Darren** - *Pekerjaan awal & pengembangan*
+
+**Kontributor:**
+- Daftar kontributor akan ditampilkan di sini
+
+---
+
+## 📞 Kontak & Dukungan
+
+- **Email**: support@pangania.com
+- **Website**: https://pangania.com
+- **Dokumentasi**: https://docs.pangania.com
+- **Pelacak Masalah**: https://github.com/username-anda/pangania/issues
+
+---
 
 ## 🙏 Ucapan Terima Kasih
 
@@ -922,6 +947,696 @@ Terima kasih kepada:
 
 ---
 
+## 📊 Statistik Proyek
+
+![GitHub stars](https://img.shields.io/github/stars/username-anda/pangania?style=social)
+![GitHub forks](https://img.shields.io/github/forks/username-anda/pangania?style=social)
+![GitHub issues](https://img.shields.io/github/issues/username-anda/pangania)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/username-anda/pangania)
+
+---
+
+## 🗺️ Peta Jalan (Roadmap)
+
+### **Fase 1 - Q1 2025** ✅
+- [x] Autentikasi & otorisasi dasar
+- [x] Katalog produk & pencarian
+- [x] Keranjang belanja & checkout
+- [x] Manajemen pesanan
+- [x] Integrasi pembayaran
+- [x] Sistem ulasan
+
+### **Fase 2 - Q2 2025** 🔄
+- [ ] Chat real-time antara pembeli & penjual
+- [ ] Dashboard analitik lanjutan
+- [ ] Aplikasi mobile (React Native)
+- [ ] Notifikasi push
+- [ ] Notifikasi email
+- [ ] Verifikasi SMS
+
+### **Fase 3 - Q3 2025** 📋
+- [ ] Rekomendasi produk berbasis AI
+- [ ] Manajemen inventori otomatis
+- [ ] Dukungan multi-mata uang
+- [ ] Dukungan multi-bahasa
+- [ ] Paket berlangganan penjual
+- [ ] Program loyalitas
+
+### **Fase 4 - Q4 2025** 📋
+- [ ] Integrasi dengan penyedia logistik
+- [ ] Catatan transaksi berbasis Blockchain
+- [ ] Integrasi IoT untuk pertanian cerdas
+- [ ] Saran produk berbasis cuaca
+- [ ] Deteksi penyakit tanaman (AI/ML)
+
+---
+
+## 💡 FAQ (Pertanyaan Umum)
+
+### **Q: Apakah Pangania gratis untuk digunakan?**
+A: Ya, platform Pangania gratis untuk pembeli. Penjual dikenakan komisi kecil untuk setiap transaksi.
+
+### **Q: Bagaimana cara menjadi penjual di Pangania?**
+A: Daftar sebagai penjual melalui halaman registrasi, lengkapi profil toko, dan tunggu persetujuan dari admin.
+
+### **Q: Apakah ada minimum order?**
+A: Minimum order tergantung pada kebijakan masing-masing penjual.
+
+### **Q: Bagaimana cara melacak pesanan saya?**
+A: Login ke akun Anda, buka "Pesanan Saya", dan klik pada pesanan yang ingin dilacak. Timeline pelacakan akan ditampilkan.
+
+### **Q: Metode pembayaran apa saja yang diterima?**
+A: Saat ini kami menerima Transfer Bank dan E-Wallet (GoPay, OVO, Dana).
+
+### **Q: Bagaimana jika produk yang diterima rusak?**
+A: Hubungi penjual melalui sistem chat atau hubungi dukungan kami untuk proses pengembalian/refund.
+
+---
+
+## 📊 Class Diagram per Fitur
+
+### 1️⃣ FITUR REGISTRASI DAN LOGIN
+
+```mermaid
+classDiagram
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password
+        +string role
+        +datetime email_verified_at
+        +string two_factor_secret
+        +string two_factor_recovery_codes
+        +datetime two_factor_confirmed_at
+        +timestamps
+        +register()
+        +login()
+        +logout()
+        +enableTwoFactor()
+        +confirmTwoFactor()
+    }
+    
+    class Pembeli {
+        +int id_pembeli
+        +int id_user
+        +string nama_pembeli
+        +string alamat
+        +string no_telp
+        +string email
+        +timestamps
+        +getProfile()
+        +updateProfile()
+    }
+    
+    class Penjual {
+        +int id_penjual
+        +int id_user
+        +string nama_penjual
+        +string alamat
+        +string no_telp
+        +string email
+        +string deskripsi_toko
+        +timestamps
+        +getProfile()
+        +updateProfile()
+    }
+    
+    class Admin {
+        +int id_admin
+        +int id_user
+        +string nama_admin
+        +string email
+        +timestamps
+        +getProfile()
+    }
+    
+    class FortifyServiceProvider {
+        +register()
+        +boot()
+        +configureAuthentication()
+        +configureRegistration()
+    }
+    
+    User "1" --> "0..1" Pembeli : has profile
+    User "1" --> "0..1" Penjual : has profile
+    User "1" --> "0..1" Admin : has profile
+    FortifyServiceProvider ..> User : manages
+```
+
+---
+
+### 2️⃣ FITUR TAMPILAN ETALASE PRODUK
+
+```mermaid
+classDiagram
+    class Etalase {
+        +int id_etalase
+        +int id_penjual
+        +string nama_etalase
+        +timestamps
+        +getProduk()
+        +addProduk()
+    }
+    
+    class Produk {
+        +int id_produk
+        +int id_penjual
+        +int id_kategori
+        +int id_etalase
+        +string nama_produk
+        +text deskripsi
+        +decimal harga
+        +int stok
+        +string satuan
+        +string gambar
+        +timestamps
+        +getDetails()
+        +updateStok()
+        +isAvailable()
+    }
+    
+    class KategoriProduk {
+        +int id_kategori
+        +string nama_kategori
+        +timestamps
+        +getProduk()
+    }
+    
+    class Penjual {
+        +int id_penjual
+        +string nama_penjual
+        +string deskripsi_toko
+        +getEtalase()
+        +getProduk()
+    }
+    
+    class ProductShow {
+        +produk
+        +reviews
+        +averageRating
+        +totalReviews
+        +mount()
+        +render()
+    }
+    
+    Etalase "1" --> "*" Produk : contains
+    Penjual "1" --> "*" Etalase : owns
+    Penjual "1" --> "*" Produk : sells
+    KategoriProduk "1" --> "*" Produk : categorizes
+    ProductShow ..> Produk : displays
+```
+
+---
+
+### 3️⃣ FITUR PENCARIAN DAN FILTER
+
+```mermaid
+classDiagram
+    class Produk {
+        +int id_produk
+        +string nama_produk
+        +text deskripsi
+        +decimal harga
+        +int stok
+        +int id_kategori
+        +int id_penjual
+        +timestamps
+        +scopeSearch(query)
+        +scopeFilterByCategory(kategori)
+        +scopeFilterByPrice(min, max)
+        +scopeFilterBySeller(penjual)
+        +scopeAvailable()
+    }
+    
+    class KategoriProduk {
+        +int id_kategori
+        +string nama_kategori
+        +timestamps
+        +getProduk()
+    }
+    
+    class Penjual {
+        +int id_penjual
+        +string nama_penjual
+        +getProduk()
+    }
+    
+    class SearchController {
+        +search(request)
+        +applyFilters(query, filters)
+        +sortResults(query, sortBy)
+    }
+    
+    SearchController ..> Produk : queries
+    SearchController ..> KategoriProduk : filters by
+    SearchController ..> Penjual : filters by
+    Produk "*" --> "1" KategoriProduk : belongs to
+    Produk "*" --> "1" Penjual : sold by
+```
+
+---
+
+### 4️⃣ FITUR PENGUNGGAHAN PRODUK
+
+```mermaid
+classDiagram
+    class Produk {
+        +int id_produk
+        +int id_penjual
+        +int id_kategori
+        +int id_etalase
+        +string nama_produk
+        +text deskripsi
+        +decimal harga
+        +int stok
+        +string satuan
+        +string gambar
+        +timestamps
+        +create()
+        +update()
+        +delete()
+        +uploadImage()
+    }
+    
+    class Penjual {
+        +int id_penjual
+        +int id_user
+        +string nama_penjual
+        +createProduk()
+        +updateProduk()
+        +deleteProduk()
+    }
+    
+    class KategoriProduk {
+        +int id_kategori
+        +string nama_kategori
+        +getAllKategori()
+    }
+    
+    class Etalase {
+        +int id_etalase
+        +int id_penjual
+        +string nama_etalase
+        +getAllEtalase()
+    }
+    
+    class SellerController {
+        +index()
+        +create()
+        +store(request)
+        +edit(id)
+        +update(request, id)
+        +destroy(id)
+        +validateProduk(request)
+        +handleImageUpload(file)
+    }
+    
+    SellerController ..> Produk : manages
+    SellerController ..> Penjual : authenticates
+    Produk "*" --> "1" Penjual : owned by
+    Produk "*" --> "1" KategoriProduk : categorized as
+    Produk "*" --> "1" Etalase : displayed in
+```
+
+---
+
+### 5️⃣ FITUR PEMBUATAN PESANAN
+
+```mermaid
+classDiagram
+    class Cart {
+        +int id
+        +int id_pembeli
+        +int id_produk
+        +int quantity
+        +timestamps
+        +addToCart()
+        +updateQuantity()
+        +removeFromCart()
+        +getTotal()
+    }
+    
+    class Pesanan {
+        +int id_pesanan
+        +int id_pembeli
+        +int id_penjual
+        +datetime tanggal_pesanan
+        +datetime tanggal_kirim
+        +decimal total_harga
+        +string status
+        +string catatan
+        +timestamps
+        +create()
+        +calculateTotal()
+        +validateSchedule()
+    }
+    
+    class DetailPesanan {
+        +int id_detail
+        +int id_pesanan
+        +int id_produk
+        +int jumlah
+        +decimal harga_satuan
+        +decimal subtotal
+        +timestamps
+        +calculateSubtotal()
+    }
+    
+    class Produk {
+        +int id_produk
+        +string nama_produk
+        +decimal harga
+        +int stok
+        +checkAvailability(quantity)
+        +reserveStok(quantity)
+    }
+    
+    class Pembeli {
+        +int id_pembeli
+        +string nama_pembeli
+        +string alamat
+        +string no_telp
+        +createOrder()
+    }
+    
+    class Checkout {
+        +cartItems
+        +totalAmount
+        +scheduledDate
+        +mount()
+        +placeOrder()
+        +validateOrder()
+        +render()
+    }
+    
+    Cart "*" --> "1" Pembeli : belongs to
+    Cart "*" --> "1" Produk : contains
+    Pesanan "*" --> "1" Pembeli : placed by
+    Pesanan "1" --> "*" DetailPesanan : contains
+    DetailPesanan "*" --> "1" Produk : references
+    Checkout ..> Cart : reads
+    Checkout ..> Pesanan : creates
+```
+
+---
+
+### 6️⃣ FITUR MELAKUKAN PEMBAYARAN
+
+```mermaid
+classDiagram
+    class Pesanan {
+        +int id_pesanan
+        +int id_pembeli
+        +decimal total_harga
+        +string status
+        +updateStatus()
+        +confirmPayment()
+    }
+    
+    class Pembayaran {
+        +int id_pembayaran
+        +int id_pesanan
+        +string metode_pembayaran
+        +decimal jumlah
+        +datetime tanggal_pembayaran
+        +string status_pembayaran
+        +string bukti_pembayaran
+        +timestamps
+        +create()
+        +verify()
+        +uploadBukti()
+        +updateStatus()
+    }
+    
+    class Pembeli {
+        +int id_pembeli
+        +string nama_pembeli
+        +makePayment()
+        +uploadProof()
+    }
+    
+    class PaymentController {
+        +showPaymentForm(id_pesanan)
+        +processPayment(request)
+        +uploadProof(request)
+        +verifyPayment(id_pembayaran)
+        +handlePaymentCallback()
+    }
+    
+    Pembayaran "1" --> "1" Pesanan : pays for
+    Pembayaran "*" --> "1" Pembeli : made by
+    PaymentController ..> Pembayaran : manages
+    PaymentController ..> Pesanan : updates
+```
+
+---
+
+### 7️⃣ FITUR MENGELOLA PESANAN MASUK
+
+```mermaid
+classDiagram
+    class Pesanan {
+        +int id_pesanan
+        +int id_penjual
+        +int id_pembeli
+        +string status
+        +datetime tanggal_pesanan
+        +datetime tanggal_kirim
+        +updateStatus()
+        +cancel()
+        +confirm()
+    }
+    
+    class DetailPesanan {
+        +int id_detail
+        +int id_pesanan
+        +int id_produk
+        +int jumlah
+        +decimal subtotal
+        +getDetails()
+    }
+    
+    class Pengiriman {
+        +int id_pengiriman
+        +int id_pesanan
+        +int id_logistik
+        +string no_resi
+        +string status_pengiriman
+        +datetime tanggal_kirim
+        +timestamps
+        +create()
+        +updateStatus()
+        +assignCourier()
+    }
+    
+    class Logistik {
+        +int id_logistik
+        +string nama_logistik
+        +string no_telp
+        +timestamps
+        +getActiveOrders()
+    }
+    
+    class Penjual {
+        +int id_penjual
+        +string nama_penjual
+        +viewOrders()
+        +processOrder()
+        +confirmOrder()
+        +rejectOrder()
+    }
+    
+    class OrderActivity {
+        +int id
+        +int id_pesanan
+        +string activity_type
+        +text description
+        +int created_by
+        +timestamps
+        +log()
+        +getHistory()
+    }
+    
+    Pesanan "*" --> "1" Penjual : received by
+    Pesanan "1" --> "*" DetailPesanan : contains
+    Pesanan "1" --> "0..1" Pengiriman : has
+    Pengiriman "*" --> "1" Logistik : delivered by
+    Pesanan "1" --> "*" OrderActivity : tracked by
+```
+
+---
+
+### 8️⃣ FITUR RIWAYAT PEMESANAN
+
+```mermaid
+classDiagram
+    class Pesanan {
+        +int id_pesanan
+        +int id_pembeli
+        +int id_penjual
+        +datetime tanggal_pesanan
+        +datetime tanggal_kirim
+        +decimal total_harga
+        +string status
+        +timestamps
+        +getByPembeli(id_pembeli)
+        +getByPenjual(id_penjual)
+        +getByStatus(status)
+        +getByDateRange(start, end)
+    }
+    
+    class DetailPesanan {
+        +int id_detail
+        +int id_pesanan
+        +int id_produk
+        +int jumlah
+        +decimal harga_satuan
+        +decimal subtotal
+        +getDetails()
+    }
+    
+    class Pembayaran {
+        +int id_pembayaran
+        +int id_pesanan
+        +string metode_pembayaran
+        +datetime tanggal_pembayaran
+        +string status_pembayaran
+        +getByPesanan(id_pesanan)
+    }
+    
+    class Pengiriman {
+        +int id_pengiriman
+        +int id_pesanan
+        +string no_resi
+        +string status_pengiriman
+        +datetime tanggal_kirim
+        +trackStatus()
+    }
+    
+    class OrderActivity {
+        +int id
+        +int id_pesanan
+        +string activity_type
+        +text description
+        +datetime created_at
+        +getHistory(id_pesanan)
+    }
+    
+    class Pembeli {
+        +int id_pembeli
+        +viewOrderHistory()
+        +filterOrders(criteria)
+    }
+    
+    class HistoryController {
+        +index()
+        +show(id_pesanan)
+        +filterByStatus(status)
+        +filterByDate(start, end)
+        +exportHistory()
+    }
+    
+    Pesanan "1" --> "*" DetailPesanan : contains
+    Pesanan "1" --> "0..1" Pembayaran : has
+    Pesanan "1" --> "0..1" Pengiriman : has
+    Pesanan "1" --> "*" OrderActivity : tracked by
+    Pesanan "*" --> "1" Pembeli : ordered by
+    HistoryController ..> Pesanan : queries
+```
+
+---
+
+### 9️⃣ FITUR REVIEW
+
+```mermaid
+classDiagram
+    class Review {
+        +int id
+        +int id_produk
+        +int id_pembeli
+        +int id_pesanan
+        +int rating
+        +text comment
+        +timestamps
+        +create()
+        +update()
+        +delete()
+        +canReview()
+    }
+    
+    class Produk {
+        +int id_produk
+        +string nama_produk
+        +getReviews()
+        +getAverageRating()
+        +getTotalReviews()
+    }
+    
+    class Pembeli {
+        +int id_pembeli
+        +string nama_pembeli
+        +writeReview()
+        +updateReview()
+        +deleteReview()
+    }
+    
+    class Pesanan {
+        +int id_pesanan
+        +int id_pembeli
+        +string status
+        +canBeReviewed()
+        +hasReview(id_produk)
+    }
+    
+    class AddReview {
+        +pesananId
+        +produkId
+        +rating
+        +comment
+        +mount()
+        +save()
+        +validateReview()
+        +render()
+    }
+    
+    class ProductReviews {
+        +produkId
+        +reviews
+        +averageRating
+        +totalReviews
+        +mount()
+        +loadReviews()
+        +render()
+    }
+    
+    Review "*" --> "1" Produk : reviews
+    Review "*" --> "1" Pembeli : written by
+    Review "*" --> "1" Pesanan : based on
+    AddReview ..> Review : creates
+    ProductReviews ..> Review : displays
+```
+
+---
+
+## 📝 Penjelasan Diagram Class
+
+Setiap diagram class di atas menunjukkan:
+
+- **Atribut (Properties)**: Data yang disimpan dalam setiap class
+- **Method (Fungsi)**: Operasi yang dapat dilakukan oleh class
+- **Relasi Antar Class**:
+  - `-->` untuk asosiasi/relasi langsung dengan kardinalitas ("1", "*", "0..1")
+  - `..>` untuk dependency (class yang menggunakan class lain)
+  
+**Kardinalitas:**
+- `1` = Satu (hanya satu)
+- `*` = Banyak (nol atau lebih)
+- `0..1` = Opsional (nol atau satu)
+
+Diagram-diagram ini membantu memvisualisasikan struktur data dan alur kerja setiap fitur dalam sistem Pangania.
+
+---
 
 <div align="center">
 
